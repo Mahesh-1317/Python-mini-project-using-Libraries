@@ -3,6 +3,7 @@ import seaborn as sns
 import pandas as pd
 import numpy as np
 import csv
+import os
 
 np.random.seed(42)
 
@@ -30,11 +31,22 @@ df.loc[np.random.choice(df.index, 4), 'math_marks'] = np.nan
 df.loc[np.random.choice(df.index, 2), 'chemistry_marks'] = np.nan
 df.loc[np.random.choice(df.index, 3), 'english_marks'] = np.nan
 
-df.to_csv('ML mini project/students_25.csv', index=False)
-df2 = pd.read_csv('ML mini project/students_25.csv')
+# os.makedirs('ML mini project', exist_ok=True)
+# df.to_csv('students_25.csv', index=False)
+# df2 = pd.read_csv('students_25.csv')
+
+base_dir = os.path.dirname(os.path.abspath(__file__))
+
+students_csv = os.path.join(base_dir, "students_25.csv")
+clean_csv = os.path.join(base_dir, "clean_stu_25.csv")
+
+df.to_csv(students_csv, index=False)
+df2 = pd.read_csv(students_csv)
 
 print('Missing Values\n')
 print(df2.isnull().sum())
+print()
+
 
 #   Handle Missing values
 
@@ -44,10 +56,10 @@ for col in df2.select_dtypes(include='number').columns:
 for col in df2.select_dtypes(include=['object','string']).columns:
     df2[col] = df2[col].fillna('Unknown')
 
-df2.to_csv('ML mini project/clean_stu_25.csv',index=False) 
+df2.to_csv(clean_csv, index=False) 
 
 
-#   Calculate Total Marks, Percentage and Average for each       student
+#   Calculate Total Marks, Average and Grade of each student
 
 subjects = [
     'math_marks',
@@ -56,11 +68,31 @@ subjects = [
     'english_marks',
     'physics_marks'
 ]
+
 df2['total_marks'] = df2[subjects].sum(axis=1)
 df2['avg_marks'] = df2[subjects].mean(axis=1)
-print(df2[['name', 'total_marks', 'avg_marks']])
+
+
+def grade(n):
+    if n >= 90:
+        return 'A+'
+    elif n >= 80:
+        return 'A'
+    elif n >= 70:
+        return 'B'
+    elif n>= 60:
+        return 'C'
+    elif n >= 50:
+        return 'D'
+    elif n >= 40:
+        return 'E'
+    elif n >= 33:
+        return 'F'
+    else:
+        return 'Fail!'
+    
+df2['Grade'] = df2['avg_marks'].apply(grade)
+# df2['Rank'] = df2['avg_marks'].rank(ascending=False, method='dense').astype(int)
+print(df2[['name', 'total_marks', 'avg_marks', 'Grade']])
 print()
-
-
-#   Grade
 
