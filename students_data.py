@@ -70,7 +70,7 @@ subjects = [
 ]
 
 df2['total_marks'] = df2[subjects].sum(axis=1)
-df2['avg_marks'] = df2[subjects].mean(axis=1)
+df2['avg_marks'] = df2[subjects].mean(axis=1).round(2)
 
 
 def grade(n):
@@ -92,7 +92,33 @@ def grade(n):
         return 'Fail!'
     
 df2['Grade'] = df2['avg_marks'].apply(grade)
-# df2['Rank'] = df2['avg_marks'].rank(ascending=False, method='dense').astype(int)
-print(df2[['name', 'total_marks', 'avg_marks', 'Grade']])
+df2['Rank'] = df2['avg_marks'].rank(ascending=False, method='dense').astype(int)
+print(df2[['name', 'total_marks', 'avg_marks', 'Grade', 'Rank']])
 print()
 
+#   Topper
+print("----- STATISTICAL SUMMERY -----")
+print()
+topper = df2.loc[df2['total_marks'].idxmax()]
+print(f'Topper: {topper}')
+print()
+
+#   Class Average
+print('Subject wise average marks')
+print(df2[subjects].mean().round(2))
+print()
+
+#   Failure Rate
+total_stu = len(df2)
+print(f'Total Students: {total_stu}')
+
+fail_stu = (df2['Grade'] == 'Fail!').sum()
+print(f'Fail Students: {fail_stu}')
+
+failure_rate = (fail_stu / total_stu) * 100
+print(f'Failure Rate: {failure_rate}%')
+print()
+
+#   City-Wise breakdown (city-wise average marks of each subject)
+city_avg = df2.groupby('city')[subjects].mean().round(2)
+print(city_avg)
