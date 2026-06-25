@@ -97,6 +97,7 @@ print(df2[['name', 'total_marks', 'avg_marks', 'Grade', 'Rank']])
 print()
 
 #   Topper
+
 print("----- STATISTICAL SUMMERY -----")
 print()
 topper = df2.loc[df2['total_marks'].idxmax()]
@@ -104,11 +105,13 @@ print(f'Topper: {topper}')
 print()
 
 #   Class Average
+
 print('Subject wise average marks')
 print(df2[subjects].mean().round(2))
 print()
 
 #   Failure Rate
+
 total_stu = len(df2)
 print(f'Total Students: {total_stu}')
 
@@ -120,14 +123,17 @@ print(f'Failure Rate: {failure_rate}%')
 print()
 
 #   City-Wise breakdown (city-wise average marks of each subject)
+
 city_avg = df2.groupby('city')[subjects].mean().round(2)
 print(city_avg)
 
 
 #   Bar Chart - Students per City
+
 colors = ['#2196F3','#4CAF50','#FF9800','#9C2780','#F44336']
 
 city_count = df2['city'].value_counts()
+
 plt.figure(figsize=(9,5))
 bars = plt.bar(city_count.index,city_count.values,color=colors, edgecolor = 'white', linewidth=1.5)
 plt.title('Students Enrolled per City')
@@ -137,5 +143,27 @@ plt.ylabel('Number of Students')
 for bar, val in zip(bars, city_count.values):
     plt.text(bar.get_x() + bar.get_width()/2,val + 0.1, str(val),ha='center',fontweight='bold')
 
+plt.tight_layout()
+plt.show()
+
+
+#   Heatmap - city wise average marks
+
+plt.figure(figsize=(10,6))
+sns.heatmap(city_avg, annot=True, fmt='.1f', cmap='YlGnBu', linewidth=0.5)
+plt.title('City-Wise Average Marks of Students')
+plt.xlabel('Subjects')
+plt.ylabel('City')
+plt.tight_layout()
+plt.show()
+
+
+#   Pie Chart - grade distributiion
+
+grade_count = df2['Grade'].value_counts()
+
+plt.figure(figsize=(6,6))
+plt.pie(grade_count.values, labels=grade_count.index, autopct='%1.1f%%', startangle=90, colors=sns.color_palette('Set2'))
+plt.title('Grade Distribution')
 plt.tight_layout()
 plt.show()
