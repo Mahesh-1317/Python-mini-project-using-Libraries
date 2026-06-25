@@ -1,7 +1,7 @@
+import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-import pandas as pd
-import numpy as np
 import csv
 import os
 
@@ -122,3 +122,20 @@ print()
 #   City-Wise breakdown (city-wise average marks of each subject)
 city_avg = df2.groupby('city')[subjects].mean().round(2)
 print(city_avg)
+
+
+#   Bar Chart - Students per City
+colors = ['#2196F3','#4CAF50','#FF9800','#9C2780','#F44336']
+
+city_count = df2['city'].value_counts()
+plt.figure(figsize=(9,5))
+bars = plt.bar(city_count.index,city_count.values,color=colors, edgecolor = 'white', linewidth=1.5)
+plt.title('Students Enrolled per City')
+plt.xlabel('City')
+plt.ylabel('Number of Students')
+
+for bar, val in zip(bars, city_count.values):
+    plt.text(bar.get_x() + bar.get_width()/2,val + 0.1, str(val),ha='center',fontweight='bold')
+
+plt.tight_layout()
+plt.show()
