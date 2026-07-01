@@ -167,3 +167,57 @@ plt.pie(grade_count.values, labels=grade_count.index, autopct='%1.1f%%', startan
 plt.title('Grade Distribution')
 plt.tight_layout()
 plt.show()
+
+#   Scatter Plot - relatiionsip btw Study hours and Average marks
+
+#   Study Hours
+
+df2['study_hours'] = (
+    (df2['avg_marks'] / 100) *8
+    + np.random.uniform(0.5,2.0,len(df2))
+).clip(2,10).round(1)
+
+#   Plot
+plt.figure(figsize=(9,5))
+plt.scatter(df2['study_hours'],df2['avg_marks'], color='royalblue', edgecolors='black', s=80, alpha=0.8)
+
+plt.title('Study Hours vs Average Marks')
+plt.xlabel('Study Hours/Day')
+plt.ylabel('Average Marks')
+plt.xlim(2, 10)
+plt.ylim(30, 100)
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+
+
+#   Line Chart - rank vs score
+
+df2_rank = df2.sort_values('Rank')
+
+plt.figure(figsize=(12,7))
+plt.plot(df2_rank['Rank'],df2_rank['avg_marks'],marker='o',color='#4CAF50',linewidth=2,markersize=8)
+plt.fill_between(df2_rank['Rank'],df2_rank['avg_marks'],alpha=0.15,color='#4CAF50')
+plt.title('Rank vs Average Marks')
+plt.xlabel('Rank')
+plt.ylabel('Average Marks')
+
+plt.xlim(1,25)
+plt.ylim(0,100)
+plt.xticks(range(1,26))
+plt.yticks(range(0,100,10))
+
+plt.grid(True,alpha=0.3)
+plt.tight_layout()
+plt.show()
+
+
+#   Heatmap 2 - subjects correlation
+
+plt.figure(figsize=(8,6))
+sns.heatmap(df2[subjects].corr(),annot=True,fmt='.2f',cmap='coolwarm',linewidths=0.5,vmin=-1,vmax=1)
+plt.title('Subject Correlation Heatmap')
+plt.xlabel('Subjects')
+plt.ylabel('Subjects')
+plt.tight_layout()
+plt.show()
